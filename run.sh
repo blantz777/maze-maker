@@ -8,4 +8,8 @@ JAR="$(ls -1 "$DIR"/maze-maker-*.jar "$DIR"/build/libs/maze-maker-*.jar 2>/dev/n
 [[ -n "$JAR" ]] || { echo "No maze-maker jar next to $DIR or in build/libs" >&2; exit 1; }
 mkdir -p "$DIR/logs"
 [[ -e "$DIR/logs/maze-maker.log" ]] && mv "$DIR/logs/maze-maker.log" "$DIR/logs/maze-maker.log.last"
-exec java -jar "$JAR" "$@" >"$DIR/logs/maze-maker.log" 2>&1 </dev/null
+# A ceiling on the heap: without one Java takes a quarter of the machine (30 GB on defiant) as
+# its limit, so a leak or a request built to use memory could grow that far beside the models.
+# The most used in two weeks was 133 MB (cluster-build#47). At the ceiling the app stops and
+# launchd starts it again, rather than carrying on after an OutOfMemoryError in some thread.
+exec java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar "$JAR" "$@" >"$DIR/logs/maze-maker.log" 2>&1 </dev/null

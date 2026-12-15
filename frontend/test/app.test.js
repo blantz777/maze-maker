@@ -120,9 +120,58 @@ describe('a maze', () => {
     press('ArrowDown')
     expect(trail()).toEqual([0, 3, 4, 5, 8])
     expect($('maze').classList.contains('solved')).toBe(true)
-    expect(text('status')).toBe('Through in 4 steps. The shortest way is 4.')
+    expect(text('status')).toBe('Maze 7 · 4 steps')
+    expect(visible('done')).toBe(true)
+    expect(text('done-sub')).toBe('In 4 steps, the shortest way there is.')
     press('ArrowUp')
     expect($('maze').classList.contains('solved')).toBe(false)
+    expect(visible('done')).toBe(false)
+    expect($('confetti').children).toHaveLength(0)
+  })
+
+  it('drops paper over the page on reaching the flag, once', async () => {
+    const { app } = await boot()
+    await make()
+    expect(visible('done')).toBe(false)
+    for (const key of ['ArrowDown', 'ArrowRight', 'ArrowRight']) press(key)
+    expect($('confetti').children).toHaveLength(0)
+    press('ArrowDown')
+    const pieces = [...$('confetti').children]
+    expect([app.PIECES, app.TINTS]).toEqual([60, 8])
+    expect(pieces).toHaveLength(60)
+    expect(pieces[9].dataset.tint).toBe('1')
+    expect(pieces[3].style.left).toBe('11%')
+    expect(pieces[13].style.animationDelay).toBe('70ms')
+    expect(pieces[8].style.animationDuration).toBe('2020ms')
+    press('ArrowRight') // a wall: drawn again at the flag, the same paper still falling
+    expect($('confetti').children[0]).toBe(pieces[0])
+  })
+
+  it('says how far the shortest way was when the way taken was longer', async () => {
+    await boot({ [MAZE_URL]: reply({ ...MAZE, solution: [0, 3, 8] }) })
+    await make()
+    for (const key of ['ArrowDown', 'ArrowRight', 'ArrowRight', 'ArrowDown']) press(key)
+    expect(text('done-sub')).toBe('In 4 steps. The shortest way is 2.')
+  })
+
+  it('another maze from the finished one starts clean', async () => {
+    const { fetchMock } = await boot()
+    await make()
+    for (const key of ['ArrowDown', 'ArrowRight', 'ArrowRight', 'ArrowDown']) press(key)
+    $('btn-again').click()
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    expect(visible('done')).toBe(false)
+    expect($('confetti').children).toHaveLength(0)
+    expect(trail()).toEqual([0])
+  })
+
+  it('changing level puts the paper away', async () => {
+    await boot()
+    await make()
+    for (const key of ['ArrowDown', 'ArrowRight', 'ArrowRight', 'ArrowDown']) press(key)
+    $('btn-change').click()
+    expect($('confetti').children).toHaveLength(0)
   })
 
   it('the keys do nothing while the form is shown', async () => {

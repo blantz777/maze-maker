@@ -101,6 +101,29 @@ export function walls(m) {
 
 const solved = () => trail.at(-1) === maze.rows * maze.cols - 1
 
+/** How many pieces of paper fall when the flag is reached, and how many colours they take in turn. */
+export const PIECES = 60
+export const TINTS = 8
+
+/** Whether the trail was at the flag when last drawn: paper falls on arriving, not on every redraw. */
+let through = false
+
+/** Says above the maze that the flag is reached, and drops paper over the page on arriving. */
+function finished(now, steps) {
+  el('done').classList.toggle('hidden', !now)
+  if (now && !through) {
+    const least = maze.solution.length - 1
+    el('done-sub').textContent = steps === least
+      ? `In ${steps} steps, the shortest way there is.`
+      : `In ${steps} steps. The shortest way is ${least}.`
+    // Spread by the piece's number, not by chance: across the page, a few at a time.
+    el('confetti').innerHTML = Array.from({ length: PIECES }, (_, i) =>
+      `<i data-tint="${i % TINTS}" style="left:${(i * 37) % 100}%;animation-delay:${(i % 12) * 70}ms;animation-duration:${1800 + (i % 7) * 220}ms"></i>`).join('')
+  }
+  if (!now) el('confetti').innerHTML = ''
+  through = now
+}
+
 function draw() {
   el('trail').setAttribute('points', trail.map(middle).join(' '))
   const [x, y] = middle(trail.at(-1)).split(',')
@@ -108,9 +131,8 @@ function draw() {
   el('head').setAttribute('cy', y)
   el('maze').classList.toggle('solved', solved())
   const steps = trail.length - 1
-  el('status').textContent = solved()
-    ? `Through in ${steps} steps. The shortest way is ${maze.solution.length - 1}.`
-    : `Maze ${maze.seed} · ${steps} ${steps === 1 ? 'step' : 'steps'}`
+  el('status').textContent = `Maze ${maze.seed} · ${steps} ${steps === 1 ? 'step' : 'steps'}`
+  finished(solved(), steps)
 }
 
 function renderMaze() {
@@ -227,6 +249,7 @@ async function load(seed) {
 }
 
 function change() {
+  el('confetti').innerHTML = ''
   show('form')
   history.replaceState(null, '', location.pathname)
 }
@@ -235,6 +258,7 @@ export async function start() {
   el('levels').addEventListener('click', choose)
   el('btn-make').addEventListener('click', () => load())
   el('btn-new').addEventListener('click', () => load())
+  el('btn-again').addEventListener('click', () => load())
   el('btn-restart').addEventListener('click', restart)
   el('btn-print').addEventListener('click', () => window.print())
   el('btn-solution').addEventListener('click', solution)

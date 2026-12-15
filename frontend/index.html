@@ -44,6 +44,14 @@
   <div id="panel-maze" class="hidden">
     <h1 class="question" id="maze-title"></h1>
     <div class="hint" id="status"></div>
+    <div id="done" class="done hidden" role="status">
+      <span class="done-emoji">🎉</span>
+      <div class="done-text">
+        <div class="done-title">You made it through!</div>
+        <div class="done-sub" id="done-sub"></div>
+      </div>
+      <button type="button" class="btn" id="btn-again">Another maze</button>
+    </div>
     <div class="card">
       <svg id="maze" class="maze" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The maze"></svg>
     </div>
@@ -58,6 +66,9 @@
   </div>
 
 </div><!-- /.body -->
+
+<!-- Paper falling over the page when the flag is reached -->
+<div id="confetti" class="confetti" aria-hidden="true"></div>
 
 <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,5 +1,7 @@
 # Maze Maker
 
+![A Medium maze, the trail drawn a little over halfway from the green dot towards the flag](docs/maze.jpg)
+
 Mazes to solve on the page or print. Pick a level, then find the way from the green dot at the top
 left to the flag at the bottom right: drag along the passages, or use the arrow keys.
 
@@ -23,6 +25,8 @@ solution sent with a maze is a shortest way (breadth first), which matters on Ha
 more than one way through.
 
 ## The page
+
+![Choosing a maze: Easy, Medium or Hard](docs/choose.jpg)
 
 - Drag from the green dot along open passages; a drag along a straight corridor takes it all at
   once. Dragging back over the trail undoes it. The arrow keys move one square.

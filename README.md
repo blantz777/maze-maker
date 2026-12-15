@@ -3,8 +3,8 @@
 Mazes to solve on the page or print. Pick a level, then find the way from the green dot at the top
 left to the flag at the bottom right: drag along the passages, or use the arrow keys.
 
-Status: built 2026-12-14; in Forgejo (`ai/maze-maker`), CI and cluster-build's composite build.
-Not deployed: no launchd daemon yet, and no GitHub mirror.
+Status: built 2026-12-14 and deployed the same day on defiant, port 8092, under launchd
+(`com.lantz.maze-maker`); in Forgejo (`ai/maze-maker`, mirrored to GitHub), CI and cluster-build.
 
 ## How a maze is made
 
@@ -44,7 +44,9 @@ more than one way through.
     ./gradlew bootJar && java -jar build/libs/maze-maker-1.0.0.jar   # http://localhost:8092
 
 Port 8092 (`cluster.maze-maker.port` in cluster-build's cluster.properties). `run.sh`,
-`restart.sh`, `deploy.sh` and the launchd plist follow Word Search's; none has been run yet.
+`deploy.sh` checks, builds and hands the jar to cluster-build's `ops/activate.sh` (release kept,
+restart, smoke test, rollback on failure); `restart.sh` restarts the daemon; the plist is in
+`deploy/`.
 
 ## Not done
 

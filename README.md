@@ -5,6 +5,8 @@
 Mazes to solve on the page or print. Pick a level, then find the way from the green dot at the top
 left to the flag at the bottom right: drag along the passages, or use the arrow keys.
 
+**Try it: [www.blantz.net/mazes](https://www.blantz.net/mazes/)**
+
 Status: built 2026-12-14 and deployed the same day on defiant, port 8092, under launchd
 (`com.lantz.maze-maker`); in Forgejo (`ai/maze-maker`, mirrored to GitHub), CI and cluster-build.
 

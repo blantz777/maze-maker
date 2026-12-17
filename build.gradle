@@ -34,6 +34,8 @@ dependencies {
 
 appConventions {
     coverageExcludes = ['**/MazeMakerApplication.class']
+    // The image's heap ceiling, the same as run.sh's (cluster-build#47, #56).
+    containerJvmFlags = ['-Xmx256m', '-XX:+ExitOnOutOfMemoryError']
 }
 
 // ── Maze Maker page (frontend/) ─────────────────────────────────────────────

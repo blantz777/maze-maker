@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Brian Lantz
+
 import { describe, expect, it, vi } from 'vitest'
 import { $, LEVELS, MAZE, MAZE_URL, boot, flush, make, pointer, press, reply, text, trail, visible } from './helpers.js'
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Brian Lantz
+
 // Maze Maker's page: pick a level, then find the way through the maze (drag along the passages or
 // use the arrow keys), print it, or ask for the way. A maze's address (level, seed) brings the
 // same maze back.

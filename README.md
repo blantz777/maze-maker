@@ -58,3 +58,7 @@ restart, smoke test, rollback on failure); `restart.sh` restarts the daemon; the
 
 - Other shapes: circular mazes, hex cells, mazes masked into a shape or a word.
 - Bigger sizes or a size of the user's choosing.
+
+## Licence
+
+This project is licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).

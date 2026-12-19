@@ -8,7 +8,7 @@ left to the flag at the bottom right: drag along the passages, or use the arrow 
 **Try it: [www.blantz.net/mazes](https://www.blantz.net/mazes/)**
 
 Status: built 2026-12-14 and deployed the same day on defiant, port 8092, under launchd
-(`com.lantz.maze-maker`); in Forgejo (`ai/maze-maker`, mirrored to GitHub), CI and cluster-build.
+(`com.lantz.maze-maker`); a container on `mini1` since 2026-12-17; in Forgejo (`ai/maze-maker`, mirrored to GitHub), CI and cluster-build.
 
 ## How a maze is made
 
@@ -50,9 +50,7 @@ more than one way through.
     ./gradlew bootJar && java -jar build/libs/maze-maker-1.0.0.jar   # http://localhost:8092
 
 Port 8092 (`cluster.maze-maker.port` in cluster-build's cluster.properties). `run.sh`,
-`deploy.sh` checks, builds and hands the jar to cluster-build's `ops/activate.sh` (release kept,
-restart, smoke test, rollback on failure); `restart.sh` restarts the daemon; the plist is in
-`deploy/`.
+A container on `mini1` since 2026-12-17 (cluster-build#56): `cluster-build/ops/container-deploy.sh maze-maker` checks, builds the image if it isn't in the registry, starts it and smoke-tests it (`smoke.sh maze-maker`); `--rollback` goes back one image, `--list` shows them. The stack is `cluster-build/ops/containers/mini1/maze-maker/compose.yml`. The original on defiant is stopped; its `deploy.sh`, `restart.sh` and `deploy/` plist stay only until the week-later clean-up, and `deploy.sh` no longer works.
 
 ## Not done
 
